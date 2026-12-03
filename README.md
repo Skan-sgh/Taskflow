@@ -5,7 +5,7 @@ Mini-Projet du cours DevOps (chapitre 2, Git et GitHub).
 
 ## Installation
 
-    git clone https://github.com/link ???????????????
+    git clone https://github.com/Skan-sgh/Taskflow.git
     cd taskflow
     python -m venv .venv
     source .venv/bin/activate
