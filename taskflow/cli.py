@@ -22,6 +22,9 @@ def build_parser():
     p_done = sub.add_parser("done", help="terminer une tâche")
     p_done.add_argument("id", type=int)
 
+    p_search = sub.add_parser("search", help="chercher par mot-clé")
+    p_search.add_argument("keyword")
+
     return parser
 
 
@@ -36,6 +39,9 @@ def main(argv=None):
         for t in tk.list_tasks(data, args.pending):
             mark = "x" if t["done"] else " "
             print(f"[{mark}] #{t['id']} {t['title']} ({t['priority']})")
+    elif args.command == "search":
+        for t in tk.search_tasks(data, args.keyword):
+            print(f"#{t['id']} {t['title']}")        
     elif args.command == "delete":
         tk.delete_task(data, args.id)
         save_tasks(data)
