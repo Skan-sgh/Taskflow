@@ -43,7 +43,8 @@ def delete_task(tasks, task_id):
 def search_tasks(tasks, keyword):
     """TODO (issue #3) : retourne les tâches dont le titre contient
     le mot-clé (sans tenir compte des majuscules)."""
-    raise NotImplementedError
+    kw = keyword.lower()
+    return [t for t in tasks if kw in t["title"].lower()]
 
 
 def stats(tasks):
