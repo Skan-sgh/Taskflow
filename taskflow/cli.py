@@ -16,6 +16,9 @@ def build_parser():
     p_list = sub.add_parser("list", help="lister les tâches")
     p_list.add_argument("--pending", action="store_true")
 
+    p_done = sub.add_parser("done", help="terminer une tâche")
+    p_done.add_argument("id", type=int)
+
     return parser
 
 
@@ -30,6 +33,10 @@ def main(argv=None):
         for t in tk.list_tasks(data, args.pending):
             mark = "x" if t["done"] else " "
             print(f"[{mark}] #{t['id']} {t['title']} ({t['priority']})")
+    elif args.command == "done":
+        tk.complete_task(data, args.id)
+        save_tasks(data)
+        print(f"Tâche #{args.id} terminée")        
 
 
 if __name__ == "__main__":
