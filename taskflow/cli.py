@@ -18,6 +18,10 @@ def build_parser():
     
     p_del = sub.add_parser("delete", help="supprimer une tâche")
     p_del.add_argument("id", type=int)
+
+    p_done = sub.add_parser("done", help="terminer une tâche")
+    p_done.add_argument("id", type=int)
+
     return parser
 
 
@@ -36,6 +40,11 @@ def main(argv=None):
         tk.delete_task(data, args.id)
         save_tasks(data)
         print(f"Tâche #{args.id} supprimée")
+    elif args.command == "done":
+        tk.complete_task(data, args.id)
+        save_tasks(data)
+        print(f"Tâche #{args.id} terminée")        
+
 
 if __name__ == "__main__":
     main()
