@@ -31,13 +31,21 @@ def list_tasks(tasks, only_pending=False):
 def complete_task(tasks, task_id):
     """TODO (issue #1) : marque la tâche comme terminée et la retourne.
     Lève KeyError si l'identifiant n'existe pas."""
-    raise NotImplementedError
+    for t in tasks:
+        if t["id"] == task_id:
+            t["done"] = True
+            return t
+    raise KeyError(f"Tâche {task_id} introuvable")
 
 
 def delete_task(tasks, task_id):
     """TODO (issue #2) : supprime la tâche de la liste et la retourne.
     Lève KeyError si l'identifiant n'existe pas."""
-    raise NotImplementedError
+    for t in tasks:
+        if t["id"] == task_id:
+            tasks.remove(t)
+            return t
+    raise KeyError(f"Tâche {task_id} introuvable")
 
 
 def search_tasks(tasks, keyword):
